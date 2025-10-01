@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stake&Steak · Pi Demo</title>
+
+  <!-- Pi SDK -->
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <script>
+    // IMPORTANT: set sandbox true if you test via the Developer Portal "Development URL"
+    // 在沙盒测试时请保持 true（需在开发者门户配置 Development URL 并完成 Authorize Sandbox）
+    window.Pi.init({ version: "2.0", sandbox: true });
+  </script>
+
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Stake&Steak <span class="muted">Pi Demo</span></h1>
+      <div id="user-info">Not signed in</div>
+    </header>
+
+    <section class="card">
+      <h2>1) Authenticate 登录授权</h2>
+      <p>点击下方按钮，通过 Pi SDK 请求 <code>payments</code> 与 <code>username</code> 权限。</p>
+      <button id="btn-auth">Authenticate</button>
+      <pre id="auth-result" class="small"></pre>
+    </section>
+
+    <section class="card">
+      <h2>2) Create Event 创建活动</h2>
+      <div class="row">
+        <input id="event-name" placeholder="Event name 活动名称" />
+        <input id="event-pledge" type="number" min="0" step="0.000001" placeholder="Pledge 押金 (Pi)" />
+        <button id="btn-create">Create</button>
+      </div>
+      <div id="create-output" class="small"></div>
+    </section>
+
+    <section class="card">
+      <h2>3) Join & Pay Pledge 加入并支付押金</h2>
+      <div class="row">
+        <input id="join-event-id" placeholder="Event ID" />
+        <button id="btn-load-event">Load Event</button>
+      </div>
+      <div id="event-info" class="small"></div>
+      <button id="btn-pay-pledge" disabled>Pay Pledge with Pi</button>
+      <pre id="pledge-log" class="small"></pre>
+    </section>
+
+    <section class="card">
+      <h2>4) Check-in 签到</h2>
+      <div class="row">
+        <input id="checkin-event-id" placeholder="Event ID" />
+        <button id="btn-checkin">Check in</button>
+      </div>
+      <div id="checkin-output" class="small"></div>
+    </section>
+
+    <section class="card">
+      <h2>5) Merchant Settle 商家结算（“罚没池优先”）</h2>
+      <div class="row">
+        <input id="settle-event-id" placeholder="Event ID" />
+        <input id="settle-bill" type="number" min="0" step="0.000001" placeholder="Final bill 账单总额 (Pi)" />
+        <button id="btn-settle">Settle</button>
+      </div>
+      <pre id="settle-output" class="small"></pre>
+    </section>
+
+    <section class="card">
+      <h2>6) Top-up 追加差额</h2>
+      <p>如果结算后你需要补差额，输入 Event ID 和补差额金额，点击支付。</p>
+      <div class="row">
+        <input id="topup-event-id" placeholder="Event ID" />
+        <input id="topup-amount" type="number" min="0" step="0.000001" placeholder="Top-up amount (Pi)" />
+        <button id="btn-topup">Pay Top-up</button>
+      </div>
+      <pre id="topup-log" class="small"></pre>
+    </section>
+
+    <footer>
+      <p>Made for Pi Browser sandbox testing. <span class="muted">All payments go through Pi SDK demo flow.</span></p>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
